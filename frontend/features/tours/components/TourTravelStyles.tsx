@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { WaysToTravel } from '@/features/tours/components/WaysToTravel'
 import type { Tour } from '@/features/tours/types/tour.types'
+import { countToursByStyle } from '@/features/tours/utils/tour.utils'
 
 type Props = {
   tours: Tour[]
@@ -17,7 +18,7 @@ export async function TourTravelStyles({ tours }: Props) {
         title={t('stylesTitle')}
         aside={t('stylesAside')}
       />
-      <WaysToTravel tours={tours} onToursPage />
+      <WaysToTravel styleCounts={countToursByStyle(tours)} onToursPage />
     </section>
   )
 }

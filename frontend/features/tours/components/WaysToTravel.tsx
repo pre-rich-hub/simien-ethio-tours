@@ -6,7 +6,6 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { Reveal } from '@/components/common/Reveal'
 import { localizeStyleToken } from '@/features/tours/utils/style-labels'
-import { type Tour } from '@/features/tours/types/tour.types'
 import { cloudinaryImage } from '@/lib/cloudinary'
 
 const cld = (slug: string) => cloudinaryImage(slug)
@@ -45,17 +44,13 @@ const styles = [
   },
 ]
 
-function count(tours: Tour[], style: string) {
-  return tours.filter((t) => t.style.split('·').map((s) => s.trim()).includes(style)).length
-}
-
 export function WaysToTravel({
-  tours,
+  styleCounts,
   // On the tours page itself the grid reads ?style= on load, so cards use a
   // full navigation there instead of a client-side link.
   onToursPage = false,
 }: {
-  tours: Tour[]
+  styleCounts: Record<string, number>
   onToursPage?: boolean
 }) {
   const t = useTranslations('Tours')
@@ -64,7 +59,7 @@ export function WaysToTravel({
     // Three cards on the first desktop row, two wider ones on the second.
     <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-6">
       {styles.map(({ style, Icon, textKey, image }, i) => {
-        const n = count(tours, style)
+        const n = styleCounts[style] ?? 0
         const label = localizeStyleToken(style, t)
         const href = `/tours?style=${encodeURIComponent(style)}`
         const className =

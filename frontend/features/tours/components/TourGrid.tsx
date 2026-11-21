@@ -4,9 +4,9 @@ import { useTourFilters } from '../hooks/useTourFilters'
 import { TourFilters } from './TourFilters'
 import { Reveal } from '@/components/common/Reveal'
 import { TourCard } from '@/features/tours/components/TourCard'
-import { type Tour } from '@/features/tours/types/tour.types'
+import { type TourCardData } from '@/features/tours/types/tour.types'
 
-export function ToursGrid({ tours }: { tours: Tour[] }) {
+export function ToursGrid({ tours }: { tours: TourCardData[] }) {
   const { filters, active, groupRef, choose, visible, labelFor, emptyLabel } =
     useTourFilters(tours)
 

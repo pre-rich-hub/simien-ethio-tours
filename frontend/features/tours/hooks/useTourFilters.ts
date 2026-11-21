@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import type { Tour } from '../types/tour.types'
+import type { TourCardData } from '../types/tour.types'
 import { styleTokens } from '../utils/tour.utils'
 import { localizeStyleToken } from '../utils/style-labels'
 
 export const ALL_JOURNEYS = '__all__'
 
-export function useTourFilters(tours: Tour[]) {
+export function useTourFilters(tours: TourCardData[]) {
   const t = useTranslations('Tours')
 
   const filters = useMemo(() => {

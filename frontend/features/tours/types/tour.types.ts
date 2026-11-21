@@ -16,3 +16,8 @@ export type Tour = {
   places: string[]
   featured?: boolean
 }
+
+export type TourCardData = Pick<
+  Tour,
+  'slug' | 'title' | 'image' | 'days' | 'style' | 'group' | 'teaser'
+>

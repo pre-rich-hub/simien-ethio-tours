@@ -9,6 +9,15 @@ type Props = {
 
 export async function TourCollection({ tours }: Props) {
   const t = await getTranslations('Tours')
+  const cards = tours.map(({ slug, title, image, days, style, group, teaser }) => ({
+    slug,
+    title,
+    image,
+    days,
+    style,
+    group,
+    teaser,
+  }))
 
   return (
     <section className="shell py-16 sm:py-20 lg:py-28">
@@ -17,7 +26,7 @@ export async function TourCollection({ tours }: Props) {
         title={t('collectionTitle')}
         aside={t('collectionAside')}
       />
-      <ToursGrid tours={tours} />
+      <ToursGrid tours={cards} />
     </section>
   )
 }

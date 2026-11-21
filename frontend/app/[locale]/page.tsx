@@ -12,6 +12,7 @@ import { Testimonial } from '@/features/home/components/Testimonial'
 import { Gallery } from '@/features/home/components/Gallery'
 import { PlanJourney } from '@/features/enquiries'
 import { getToursData } from '@/features/tours/api/tour-data.api'
+import { countToursByStyle } from '@/features/tours/utils/tour.utils'
 import { cloudinaryImage } from '@/lib/cloudinary'
 import { JsonLd } from '@/components/seo/JsonLd'
 import {
@@ -65,7 +66,7 @@ export default async function Page({ params }: PageProps) {
           title={t('waysTitle')}
           aside={t('waysAside')}
         />
-        <WaysToTravel tours={tours} />
+        <WaysToTravel styleCounts={countToursByStyle(tours)} />
       </section>
       <Experiences />
       <WhereToNext />

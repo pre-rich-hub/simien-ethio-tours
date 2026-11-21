@@ -2,14 +2,14 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { ArrowRight } from 'lucide-react'
-import { type Tour } from '@/features/tours/types/tour.types'
+import { type TourCardData } from '@/features/tours/types/tour.types'
 import { localizeStyleString } from '@/features/tours/utils/style-labels'
 
 export function TourCard({
   tour: t,
   sizes = '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw',
 }: {
-  tour: Tour
+  tour: TourCardData
   sizes?: string
 }) {
   const tt = useTranslations('Tours')

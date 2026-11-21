@@ -17,6 +17,16 @@ export function getPriceAmount(from: string): string | undefined {
   return from.match(/\$\s?[\d,]+(?:\.\d+)?/)?.[0].replace(/\s/g, '')
 }
 
-export function styleTokens(tour: Tour) {
+export function styleTokens(tour: Pick<Tour, 'style'>) {
   return tour.style.split('·').map((s) => s.trim())
+}
+
+export function countToursByStyle(tours: readonly Pick<Tour, 'style'>[]) {
+  const counts: Record<string, number> = {}
+  for (const tour of tours) {
+    for (const style of styleTokens(tour)) {
+      counts[style] = (counts[style] ?? 0) + 1
+    }
+  }
+  return counts
 }
