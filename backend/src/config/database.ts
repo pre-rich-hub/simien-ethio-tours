@@ -1,4 +1,7 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaNeon } from "@prisma/adapter-neon";
+import { neonConfig } from "@neondatabase/serverless";
+import ws from "ws";
 import { logger } from "./pino.js";
 
 /**
@@ -73,8 +76,37 @@ if (isServerless) {
   }
 }
 
-export const prisma = new PrismaClient(
-  isServerless
-    ? { datasources: { db: { url: tuneUrl(process.env.DATABASE_URL) } } }
-    : undefined,
-);
+/**
+ * DB_DRIVER=neon-ws reaches Neon over WebSockets on port 443 instead of the
+ * Postgres wire protocol on 5432. The cPanel host blocks all outbound 5432
+ * traffic, so this is the only way out from there. Prisma-specific URL
+ * parameters are stripped: the driver would pass them to Postgres as startup
+ * options and fail.
+ */
+export function neonWsConnectionString(raw: string): string {
+  const url = new URL(raw);
+  for (const key of ["connection_limit", "pool_timeout", "pgbouncer", "connect_timeout", "schema"]) {
+    url.searchParams.delete(key);
+  }
+  return url.toString();
+}
+
+function createClient(): PrismaClient {
+  if (process.env.DB_DRIVER === "neon-ws") {
+    // Node 20 has no global WebSocket.
+    neonConfig.webSocketConstructor = ws;
+    const adapter = new PrismaNeon({
+      connectionString: neonWsConnectionString(process.env.DATABASE_URL ?? ""),
+      max: 5,
+      connectionTimeoutMillis: 30_000,
+    });
+    return new PrismaClient({ adapter });
+  }
+  return new PrismaClient(
+    isServerless
+      ? { datasources: { db: { url: tuneUrl(process.env.DATABASE_URL) } } }
+      : undefined,
+  );
+}
+
+export const prisma = createClient();
