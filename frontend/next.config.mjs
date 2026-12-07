@@ -7,6 +7,8 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Self-contained server bundle for the cPanel (CloudLinux Node.js) host.
+  output: 'standalone',
   // Keep Turbopack scoped to frontend/. A stray repo-root lockfile made Next
   // watch the whole monorepo and thrash memory during compile.
   turbopack: {
@@ -54,7 +56,11 @@ const nextConfig = {
   },
   async rewrites() {
     const apiBase = process.env.API_BASE_URL ?? 'http://localhost:5000'
-    return [{ source: '/api/:path*', destination: `${apiBase}/api/:path*` }]
+    return [
+      { source: '/api/:path*', destination: `${apiBase}/api/:path*` },
+      // Uploaded files are served by the backend; keep them on the site's domain.
+      { source: '/assets/:path*', destination: `${apiBase}/assets/:path*` },
+    ]
   },
 }
 
