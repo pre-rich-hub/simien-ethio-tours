@@ -3,7 +3,7 @@ generator client {
   // "native" resolves on whichever machine runs the install, which is not
   // necessarily the one that serves traffic. Naming the deploy target too means
   // Vercel does not depend on that coincidence.
-  binaryTargets = ["native", "debian-openssl-3.0.x"]
+  binaryTargets = ["native", "debian-openssl-3.0.x", "rhel-openssl-3.0.x"]
 }
 
 datasource db {

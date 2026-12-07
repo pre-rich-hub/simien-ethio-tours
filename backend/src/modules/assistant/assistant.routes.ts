@@ -130,6 +130,10 @@ async function handleChatRequest(req: Request, res: Response): Promise<void> {
       }
 
       res.setHeader("Content-Type", "text/event-stream");
+      // Reverse proxies (nginx in front of Passenger on cPanel) buffer the whole
+      // reply unless told not to, which turns the stream into one late chunk.
+      res.setHeader("Cache-Control", "no-cache, no-transform");
+      res.setHeader("X-Accel-Buffering", "no");
       res.flushHeaders();
       sseWrite(res, "meta", {
         success: true,
@@ -171,6 +175,10 @@ async function handleChatRequest(req: Request, res: Response): Promise<void> {
     }
 
     res.setHeader("Content-Type", "text/event-stream");
+    // Reverse proxies (nginx in front of Passenger on cPanel) buffer the whole
+    // reply unless told not to, which turns the stream into one late chunk.
+    res.setHeader("Cache-Control", "no-cache, no-transform");
+    res.setHeader("X-Accel-Buffering", "no");
     res.flushHeaders();
     sseWrite(res, "meta", {
       success: true,

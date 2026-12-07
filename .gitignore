@@ -1,1 +1,8 @@
 .vercel
+
+# Env files of every kind stay local, templates included: they have held real
+# secrets before.
+.env
+.env.*
+**/.env
+**/.env.*

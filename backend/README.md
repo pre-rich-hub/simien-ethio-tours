@@ -25,7 +25,7 @@ Node 20 or newer. There is no `engines` pin; this was developed against Node 26.
 ```bash
 cd backend
 pnpm install
-cp .env.example .env      # then fill it in
+touch .env                # then fill it in (see Configuration)
 pnpm prisma:generate
 pnpm prisma:deploy        # apply migrations, use over the direct URL
 pnpm dev                  # tsx watch on PORT
@@ -56,7 +56,8 @@ first visitor to an idle site gets a 500.
 
 ## Configuration
 
-`.env.example` lists every variable with its default. Only three are required:
+Env files are never committed, templates included. `src/config/env.ts` lists
+every variable with its default. Only three are required:
 
 - `DATABASE_URL`
 - `DIRECT_URL`

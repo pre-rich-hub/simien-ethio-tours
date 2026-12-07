@@ -22,11 +22,20 @@ async function main() {
     );
   }
 
+  const DEV_FALLBACK_PASSWORD = "admin123456";
   const email = env.ADMIN_EMAIL || "admin@example.com";
-  const password = env.ADMIN_PASSWORD || "admin123456";
+  const password = env.ADMIN_PASSWORD || DEV_FALLBACK_PASSWORD;
 
   if (password.length < 8) {
     throw new Error("ADMIN_PASSWORD must be at least 8 characters.");
+  }
+
+  // The fallback is published in this file, so it must never guard a real admin.
+  if (isProduction && (password === DEV_FALLBACK_PASSWORD || password.length < 12)) {
+    throw new Error(
+      "ADMIN_PASSWORD is too weak for production: use at least 12 characters, " +
+        "and never the development fallback.",
+    );
   }
 
   const existing = await prisma.admin.findFirst({ where: { email } });
