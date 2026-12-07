@@ -54,16 +54,6 @@ const nextConfig = {
       })),
     ]
   },
-  async headers() {
-    // The assistant replies as an event stream through the /api rewrite. nginx in
-    // front of the Node app buffers it into one late chunk unless told not to.
-    return [
-      {
-        source: '/api/v1/assistant',
-        headers: [{ key: 'X-Accel-Buffering', value: 'no' }],
-      },
-    ]
-  },
   async rewrites() {
     const apiBase = process.env.API_BASE_URL ?? 'http://localhost:5000'
     return [
